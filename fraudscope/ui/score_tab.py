@@ -12,6 +12,7 @@ from .. import model as clf
 from ..attacks import ATTACKS, apply_attack
 from ..config import MODEL_ID, UNCERTAIN_HIGH, UNCERTAIN_LOW
 from .html_parts import legend, token_highlight
+from .mascot import guide
 from .palette import ATTR_NEG, ATTR_POS, GRID, INK, VERDICT_COLORS
 
 EXAMPLES = {
@@ -68,6 +69,31 @@ def _scores(texts: tuple[str, ...]) -> list[float]:
 @st.cache_data(show_spinner=False, max_entries=64)
 def _explain(text: str):
     return clf.explain_tokens(_explainer(), text)
+
+
+def _grace_line(text: str) -> str:
+    """What Grace says above the input: an invitation before scoring, a plain reading after."""
+    if not text:
+        return (
+            "<p>Paste a product review <b>in the box below</b>, or pick one of my examples, then press "
+            "<b>Score review</b>.</p><p>I'll tell you how likely it is that the review was machine-made, "
+            "which words pushed that score, and whether small edits can fool the model.</p>"
+        )
+    try:
+        p = _scores((text,))[0]
+    except Exception:  # the verdict panel reports the error
+        return "<p>I couldn't load the model just now. Try again in a moment.</p>"
+    v = clf.verdict_for(p)
+    reading = {
+        "fake": "This one looks <b>machine-made</b> to the model.",
+        "genuine": "This one reads as <b>written by a person</b> to the model.",
+        "uncertain": "The model <b>can't decide</b> on this one, so a person should look at it.",
+    }[v.label]
+    return (
+        f"<p>{reading} It gives a <span class='hl'>{p:.0%}</span> chance that it's synthetic.</p>"
+        "<p>Scroll down to see which words mattered, and try the stress test: a good detector "
+        "shouldn't change its mind over a typo.</p>"
+    )
 
 
 def _use_example() -> None:
@@ -144,7 +170,9 @@ def render() -> None:
 
     left, right = st.columns([1.15, 1], gap="large")
     with left:
-        st.text_area("Review text", key="review_text", height=190, placeholder="Paste a product review")
+        st.markdown(guide(_grace_line(st.session_state["scored_text"].strip()), pose="point-down", size=112,
+                          raw_html=True), unsafe_allow_html=True)
+        st.text_area("Review text", key="review_text", height=190, placeholder="Paste a product review here")
         st.pills("Or try an example", list(EXAMPLES), key="example_choice", on_change=_use_example)
         explain = st.toggle("Word-level explanation", value=True, help="SHAP attributions; adds a few seconds")
         if st.button("Score review", type="primary"):
@@ -153,12 +181,21 @@ def render() -> None:
     text = st.session_state["scored_text"].strip()
     with right:
         if not text:
+            rows = [
+                ("genuine", "Likely genuine", f"below {UNCERTAIN_LOW:.0%}: reads like a real customer"),
+                ("uncertain", "Uncertain", f"{UNCERTAIN_LOW:.0%} to {UNCERTAIN_HIGH:.0%}: a person should check"),
+                ("fake", "Likely synthetic", f"above {UNCERTAIN_HIGH:.0%}: reads like a planted fake"),
+            ]
+            items = "".join(
+                f'<p><span class="swatch" style="background:{VERDICT_COLORS[k]}"></span>'
+                f'<b style="color:{VERDICT_COLORS[k]}">{name}</b>, {desc}</p>'
+                for k, name, desc in rows
+            )
             st.markdown(
-                '<div class="panel intro"><div class="verdict-label">How it works</div>'
-                "<p>DistilBERT, fine-tuned on Amazon Electronics reviews with planted synthetic fakes, returns the "
-                "probability that a review is synthetic.</p>"
-                f"<p>Scores between {UNCERTAIN_LOW:.0%} and {UNCERTAIN_HIGH:.0%} count as uncertain and would go to "
-                "a person. After scoring, the stress test shows how small edits move the score.</p></div>",
+                '<div class="panel intro"><div class="verdict-label">What the verdicts mean</div>'
+                f"{items}<p style='margin-top:0.8rem'>The model is DistilBERT, a compact language model, "
+                "fine-tuned on Amazon Electronics reviews mixed with fakes we generated ourselves. It has only "
+                "seen those fakes, so treat its answer as a hint, not proof.</p></div>",
                 unsafe_allow_html=True,
             )
             return

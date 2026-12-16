@@ -11,12 +11,13 @@ import streamlit as st
 from .. import audit, datasets
 from ..config import RESULTS_DIR, TIER_NAMES
 from .html_parts import stat_tiles
+from .mascot import guide
 from .palette import ACCENT, GRID, NEUTRAL, TIER_COLORS, VERDICT_COLORS, tier_scale
 
 PIPELINE_HTML = """
 <style>
 .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.4rem 0 0.6rem; }
-.flow-col { border: 1px solid var(--line); border-radius: 0.3rem; background: var(--panel); padding: 0.8rem 1rem; }
+.flow-col { border: 1px solid var(--line); border-radius: 0.8rem; background: var(--panel); padding: 0.8rem 1rem; }
 .flow-col h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); margin: 0 0 0.5rem; padding: 0; font-weight: 500; }
 .flow-col ol { margin: 0; padding-left: 1.1rem; }
 .flow-col li { margin: 0.2rem 0; line-height: 1.45; }
@@ -120,7 +121,7 @@ def _auc_chart(rows: list[dict]) -> alt.Chart:
 def _robustness_chart(frame: pd.DataFrame) -> alt.Chart:
     pick = alt.selection_point(fields=["Slice"], bind="legend")
     order = frame.drop_duplicates("Edit")["Edit"].tolist()
-    colors = {"All planted": "#1d1d1f", **{k: v for k, v in TIER_COLORS.items() if k.startswith("Planted")}}
+    colors = {"All planted": "#2a2522", **{k: v for k, v in TIER_COLORS.items() if k.startswith("Planted")}}
     dots = alt.Chart(frame).mark_circle(stroke="white", strokeWidth=1).encode(
         y=alt.Y("Edit:N", sort=order, title=None, axis=alt.Axis(labelLimit=220, grid=True)),
         x=alt.X("Recall:Q", title="Share of planted fakes still caught", axis=alt.Axis(format="%"),
@@ -272,7 +273,18 @@ def _note(text: str) -> None:
     st.markdown(f'<p class="note">{text}</p>', unsafe_allow_html=True)
 
 
+GRACE_INTRO = (
+    "<p>This page is the <b>honest report card</b>. The training run claimed almost perfect scores, so we "
+    "checked whether those scores mean what they seem to.</p>"
+    "<p>Short version: the text model learned to spot <b>our own fake-review generator</b>, not lying in "
+    "general. On fake reviews written by people it caught <span class='hl'>0 of 800</span>. Looking at "
+    "<b>who reviews with whom</b> did help on real fraud data from Yelp and Amazon.</p>"
+)
+
+
 def render() -> None:
+    st.markdown(guide(GRACE_INTRO, title="What this page is about", pose="point-down", size=112, raw_html=True),
+                unsafe_allow_html=True)
     st.subheader("The question", anchor=False)
     st.markdown(
         "Do behaviour signals (who reviews what, and when) catch coordinated fake reviews that a text "

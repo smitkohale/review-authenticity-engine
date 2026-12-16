@@ -8,6 +8,10 @@ graph that looks for groups of accounts acting together.
 The demo runs on Streamlit's free tier. If it shows a sleeping page, click the wake-up button and
 allow about 30 seconds; the first scored review also takes a few seconds while the model downloads.
 
+The app is guided by Grace, the mascot from [grace](https://github.com/smitkohale/grace), redrawn as a flat
+SVG in `fraudscope/ui/mascot.py`. She points to where to start, tells the groups page as a short story,
+and answers common questions from a fixed set of notes (no language model is called).
+
 ## The question
 
 Do behaviour signals (who reviews what, and when) catch coordinated fake reviews that a text
