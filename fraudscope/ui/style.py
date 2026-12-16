@@ -54,6 +54,10 @@ h1, h2, h3 { font-family: var(--display) !important; letter-spacing: -0.01em; }
 .stTabs [aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px #2a252218, 0 0 0 1px var(--line); }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
 .stTabs [data-baseweb="tab-panel"] { padding-top: 1.4rem; }
+@media (max-width: 640px) {
+  .stTabs [data-baseweb="tab-list"] { flex-wrap: wrap; width: 100%; overflow: visible; }
+  .stTabs [data-baseweb="tab"] { flex: 1 1 auto; justify-content: center; padding: 0.45rem 0.6rem; }
+}
 
 .note { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
 .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.85em; }

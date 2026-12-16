@@ -179,7 +179,7 @@ def _ring_detail(ring: dict, hide_artifacts: bool) -> None:
         st.dataframe(
             _style_labels(table),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
             height=430,
             column_config={
                 "Label": st.column_config.TextColumn(width="medium"),
@@ -263,13 +263,13 @@ def _story_section(stats: dict) -> None:
                 unsafe_allow_html=True,
             )
             b1, b2, _ = st.columns([1, 1, 2.2])
-            b1.button("Back", on_click=_story_go, args=(-1,), disabled=step == 0, use_container_width=True,
+            b1.button("Back", on_click=_story_go, args=(-1,), disabled=step == 0, width="stretch",
                       key="story_back")
             if step < len(chapters) - 1:
-                b2.button("Next", type="primary", on_click=_story_go, args=(1,), use_container_width=True,
+                b2.button("Next", type="primary", on_click=_story_go, args=(1,), width="stretch",
                           key="story_next")
             else:
-                b2.button("Start over", on_click=_story_restart, use_container_width=True, key="story_restart")
+                b2.button("Start over", on_click=_story_restart, width="stretch", key="story_restart")
     with right:
         st.markdown('<div class="section-kicker">Ask Grace</div>', unsafe_allow_html=True)
         st.pills("Common questions", list(QUESTIONS), key="ring_question", on_change=_on_question_pick,
@@ -310,7 +310,7 @@ def render() -> None:
     f1.text_input("Search", key="ring_query", placeholder="Group, reviewer or product ID")
     f2.slider("Minimum planted share", 0, 100, step=5, format="%d%%", key="ring_min_share")
     f3.selectbox("Sort by", list(rg.SORT_OPTIONS), key="ring_sort")
-    f4.button("Reset", on_click=_reset_filters, use_container_width=True)
+    f4.button("Reset", on_click=_reset_filters, width="stretch")
     hide = st.toggle("Hide garbled text", key="ring_hide_artifacts",
                      help="Repeated words or very low word variety, mostly from the broken paraphrasing step")
 
@@ -347,7 +347,7 @@ def render() -> None:
         st.dataframe(
             table[["Cluster", "Planted share", "Reviewers", "Risk level"]],
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
             height=330,
             on_select=_on_table_select,
             selection_mode="single-row",
