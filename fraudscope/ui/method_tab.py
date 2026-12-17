@@ -11,7 +11,7 @@ import streamlit as st
 from .. import audit, datasets
 from ..config import RESULTS_DIR, TIER_NAMES
 from .html_parts import stat_tiles
-from .mascot import guide
+from .mascot import guide_row
 from .palette import ACCENT, GRID, NEUTRAL, TIER_COLORS, VERDICT_COLORS, tier_scale
 
 PIPELINE_HTML = """
@@ -283,8 +283,7 @@ GRACE_INTRO = (
 
 
 def render() -> None:
-    st.markdown(guide(GRACE_INTRO, title="What this page is about", pose="point-down", size=112, raw_html=True),
-                unsafe_allow_html=True)
+    guide_row(GRACE_INTRO, title="What this page is about", state="point-down", height=170, figure=0.2)
     st.subheader("The question", anchor=False)
     st.markdown(
         "Do behaviour signals (who reviews what, and when) catch coordinated fake reviews that a text "

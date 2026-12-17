@@ -8,9 +8,10 @@ graph that looks for groups of accounts acting together.
 The demo runs on Streamlit's free tier. If it shows a sleeping page, click the wake-up button and
 allow about 30 seconds; the first scored review also takes a few seconds while the model downloads.
 
-The app is guided by Grace, the mascot from [grace](https://github.com/smitkohale/grace), redrawn as a flat
-SVG in `fraudscope/ui/mascot.py`. She points to where to start, tells the groups page as a short story,
-and answers common questions from a fixed set of notes (no language model is called).
+The app is guided by Grace, the mascot from [grace](https://github.com/smitkohale/grace). Her 3D model
+(`static/grace/grace.glb`) is drawn live with three.js (`fraudscope/ui/grace3d.py`): she blinks, follows the
+pointer, points with her floating cubes and reacts to each verdict. She tells the groups page as a short
+story and answers common questions from a fixed set of notes (no language model is called).
 
 ## The question
 

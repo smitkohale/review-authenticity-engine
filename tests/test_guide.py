@@ -1,17 +1,22 @@
+from fraudscope.ui.grace3d import STATES, build_html, still_data_uri
 from fraudscope.ui.guide_text import FALLBACK, QUESTIONS, answer, story
-from fraudscope.ui.mascot import POSES, grace_svg, guide
+from fraudscope.ui.mascot import bubble
 
 
-def test_grace_svg_poses_render():
-    for pose in POSES:
-        svg = grace_svg(pose, 100)
-        assert svg.startswith("<svg") and svg.endswith("</svg>")
-    assert 'scale(-1 1)' in grace_svg("idle", flip=True)
+def test_live_grace_page_has_model_and_still():
+    page = build_html("point")
+    assert page.startswith("<!doctype html>")
+    assert '"state": "point"' in page
+    assert "grace.glb" in page and "three@" in page
+    assert still_data_uri() in page
+    for state in STATES:
+        assert f'"state": "{state}"' in build_html(state)
+    assert '"state": "idle"' in build_html("not-a-state")
 
 
-def test_guide_escapes_unless_raw():
-    assert "&lt;b&gt;" in guide("<b>hi</b>")
-    assert "<b>hi</b>" in guide("<b>hi</b>", raw_html=True)
+def test_bubble_escapes_unless_raw():
+    assert "&lt;b&gt;" in bubble("<b>hi</b>")
+    assert "<b>hi</b>" in bubble("<b>hi</b>", raw_html=True)
 
 
 def test_story_uses_stats():

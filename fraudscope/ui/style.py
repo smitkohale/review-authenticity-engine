@@ -22,29 +22,41 @@ CSS = """
 }
 [data-testid="stDecoration"] { display: none; }
 .block-container { max-width: 1160px; padding-top: 4.5rem; padding-bottom: 4rem; }
-h1, h2, h3 { font-family: var(--display) !important; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--display) !important; letter-spacing: -0.015em; }
+h3 { margin-top: 0.6rem; }
 
-/* Hero */
-.hero { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
-        background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.8rem 2rem 1.6rem;
-        margin-bottom: 1.1rem; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--teal-bright); }
+/* Hero: a bordered Streamlit container (key="hero") with text and a live Grace */
+.st-key-hero { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 1.2rem;
+               padding: 1.7rem 1.4rem 1.3rem 2.1rem; margin-bottom: 1.2rem; overflow: hidden;
+               box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px #2a252240; }
+.st-key-hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--teal-bright); }
+.st-key-hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 360px; height: 360px; border-radius: 50%;
+                      background: radial-gradient(circle, #0fa3a41f 0%, #0fa3a400 70%); pointer-events: none; }
 .hero-kicker { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; font-weight: 600;
                letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); background: var(--teal-wash);
-               padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.8rem; }
-.hero h1 { font-family: var(--display); font-size: 2.35rem; line-height: 1.08; font-weight: 750; margin: 0 0 0.6rem;
-           padding: 0; letter-spacing: -0.025em; color: var(--ink); }
-.hero h1 em { font-style: normal; color: var(--teal); }
-.hero p { color: var(--muted); margin: 0 0 1rem; max-width: 40rem; line-height: 1.6; font-size: 1rem; }
+               padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.8rem; }
+h1.hero-title { font-family: var(--display) !important; font-size: 2.6rem; line-height: 1.05; font-weight: 750; margin: 0 0 0.7rem;
+                padding: 0; letter-spacing: -0.03em; color: var(--ink); }
+h1.hero-title em { font-style: normal; color: var(--teal); background: linear-gradient(transparent 68%, var(--amber-wash) 68%); }
+.hero-lede { color: var(--muted); margin: 0 0 1rem; max-width: 40rem; line-height: 1.6; font-size: 1.02rem; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.hero-links a { font-size: 0.86rem; font-weight: 500; color: var(--ink); text-decoration: none; border: 1px solid var(--line);
-                background: var(--paper); padding: 0.35rem 0.8rem; border-radius: 999px; transition: border-color 150ms, color 150ms; }
-.hero-links a:hover { border-color: var(--teal); color: var(--teal); }
-.hero-steps { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.1rem; padding-top: 1rem;
-              border-top: 1px dashed var(--line); font-size: 0.86rem; color: var(--muted); }
-.hero-steps b { font-family: var(--display); color: var(--teal); margin-right: 0.3rem; }
-.hero-figure { align-self: end; margin-bottom: -1.7rem; }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-figure { display: none; } .hero h1 { font-size: 1.8rem; } }
+.hero-links a { font-size: 0.86rem; font-weight: 500; color: var(--ink) !important; text-decoration: none; border: 1px solid var(--line);
+                background: var(--paper); padding: 0.38rem 0.85rem; border-radius: 999px; transition: border-color 150ms, color 150ms, transform 150ms; }
+.hero-links a:hover { border-color: var(--teal); color: var(--teal) !important; transform: translateY(-1px); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.hero-stats div { display: flex; flex-direction: column; }
+.hero-stats b { font-family: var(--display); font-size: 1.15rem; color: var(--ink); }
+.hero-stats span { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 760px) { h1.hero-title { font-size: 1.9rem; } .st-key-hero { padding: 1.3rem 1.1rem 1rem 1.5rem; } }
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 3rem; padding-top: 1.1rem;
+          border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--faint); }
+.footer a { color: var(--teal); text-decoration: none; margin-left: 0.4rem; }
+.footer a:hover { text-decoration: underline; }
+
+/* Live Grace frames: no border or background, so she stands on the page */
+iframe[title="st.iframe"], .stIFrame iframe { border: 0; background: transparent; color-scheme: light; }
 
 /* Tabs as a segmented nav */
 .stTabs [data-baseweb="tab-list"] { gap: 0.3rem; background: var(--soft); border-radius: 0.8rem; padding: 0.3rem;
@@ -63,36 +75,22 @@ h1, h2, h3 { font-family: var(--display) !important; letter-spacing: -0.01em; }
 .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.85em; }
 .section-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin: 0.4rem 0 0.1rem; }
 
-/* Grace and her speech bubble */
-.guide { display: flex; align-items: flex-end; gap: 0.4rem; margin: 0.2rem 0 0.6rem; }
-.guide-figure { flex: none; line-height: 0; }
+/* Grace's speech bubble */
 .bubble { position: relative; background: var(--panel); border: 1.5px solid var(--ink); border-radius: 1rem;
-          padding: 0.75rem 1rem 0.8rem; margin-bottom: 2.2rem; box-shadow: 3px 3px 0 var(--ink); max-width: 46rem;
-          animation: bubble-in 260ms ease-out both; }
-.bubble::before { content: ""; position: absolute; left: -11px; bottom: 16px; width: 18px; height: 18px; background: var(--panel);
-                  border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg) skew(8deg, 8deg); }
-.bubble-title { font-family: var(--display); font-weight: 650; font-size: 0.95rem; color: var(--teal); margin-bottom: 0.2rem; }
+          padding: 0.8rem 1.05rem 0.85rem; box-shadow: 3px 3px 0 var(--ink); max-width: 48rem; margin-left: 10px;
+          animation: bubble-in 280ms ease-out both; }
+.bubble::before { content: ""; position: absolute; left: -10px; top: 50%; margin-top: -9px; width: 16px; height: 16px; background: var(--panel);
+                  border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
+.bubble-plain::before { display: none; }
+.bubble-title { font-family: var(--display); font-weight: 650; font-size: 0.98rem; color: var(--teal); margin-bottom: 0.25rem; }
 .bubble-body { color: var(--ink); font-size: 0.95rem; line-height: 1.6; }
 .bubble-body p { margin: 0 0 0.45rem; }
 .bubble-body p:last-child { margin-bottom: 0; }
-.bubble-body b { color: var(--ink); }
-.guide-compact .bubble { margin-bottom: 1.6rem; }
-.hl { background: var(--amber-wash); padding: 0 0.2rem; border-radius: 0.2rem; }
+.hl { background: var(--amber-wash); padding: 0 0.25rem; border-radius: 0.25rem; font-weight: 600; }
 .swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin: 0 0.15rem -0.05rem 0; }
-
-.grace-bob { animation: grace-bob 3.4s ease-in-out infinite; }
-.grace-eyes { transform-box: fill-box; transform-origin: center; animation: grace-blink 5s infinite; }
-.grace-arm { animation: grace-point 1.6s ease-in-out infinite; }
-.grace-cube { animation: grace-float 2.6s ease-in-out infinite; }
-.grace-cube-2 { animation-delay: -1.1s; }
-@keyframes grace-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes grace-blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-@keyframes grace-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
-@keyframes grace-float { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-5px); opacity: 0.7; } }
-@keyframes bubble-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .grace-bob, .grace-eyes, .grace-arm, .grace-cube, .bubble { animation: none; }
-}
+@keyframes bubble-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
+@media (max-width: 640px) { .bubble { margin-left: 0; } .bubble::before { display: none; } }
 
 /* Story stepper */
 .steps { display: flex; gap: 0.35rem; margin: 0 0 0.5rem; }

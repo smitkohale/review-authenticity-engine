@@ -12,7 +12,7 @@ import streamlit as st
 from .. import rings as rg
 from .guide_text import QUESTIONS, answer, story
 from .html_parts import legend, stat_tiles
-from .mascot import guide
+from .mascot import guide_row
 from .palette import ACCENT, BAND_COLORS, GRID, NEUTRAL, TIER_COLORS, band_scale, tier_scale
 
 FILTER_DEFAULTS = {
@@ -133,8 +133,8 @@ def _ring_detail(ring: dict, hide_artifacts: bool) -> None:
     band_color = BAND_COLORS.get(summary["risk"], NEUTRAL)
 
     st.subheader(f"Group {summary['cluster_id']}", anchor=False)
-    st.markdown(guide(_cluster_story(summary, reviews), title="Grace reads this group", pose="point-down",
-                      size=96, compact=True, raw_html=True), unsafe_allow_html=True)
+    guide_row(_cluster_story(summary, reviews), title="Grace reads this group", state="point-down", height=150,
+              figure=0.17)
     st.markdown(
         stat_tiles([
             {"label": "Planted share", "value": f"{summary['fake_ratio']:.0%}", "note": f"{summary['risk']} risk",
@@ -251,17 +251,14 @@ def _story_section(stats: dict) -> None:
             asked = st.session_state.get("grace_asked", "")
             matched, reply = answer(asked)
             title = matched or f"“{asked.strip()[:80]}”"
-            st.markdown(guide(reply, title=title, pose="point-right", size=120, raw_html=True),
-                        unsafe_allow_html=True)
+            guide_row(reply, title=title, state="happy" if matched else "thinking", height=180, figure=0.27)
             st.button("Back to the story", on_click=_story_go, args=(0,), key="story_back_to")
         else:
             title, body = chapters[step]
             dots = "".join(f'<span class="step-dot{" on" if i <= step else ""}"></span>' for i in range(len(chapters)))
-            st.markdown(
-                guide(f'<div class="steps">{dots}</div>{body}', title=f"{step + 1} of {len(chapters)} · {title}",
-                      pose="point-down" if step == len(chapters) - 1 else "point-right", size=120, raw_html=True),
-                unsafe_allow_html=True,
-            )
+            guide_row(f'<div class="steps">{dots}</div>{body}', title=f"{step + 1} of {len(chapters)} · {title}",
+                      state="point-down" if step == len(chapters) - 1 else ("hello" if step == 0 else "point"),
+                      height=180, figure=0.27)
             b1, b2, _ = st.columns([1, 1, 2.2])
             b1.button("Back", on_click=_story_go, args=(-1,), disabled=step == 0, width="stretch",
                       key="story_back")
